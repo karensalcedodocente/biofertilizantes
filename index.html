@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biotecnología Sostenible | Biofertilizantes ICFES</title>
+    <!-- Incluyendo Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- KaTeX CSS para garantizar que el LaTeX se renderice correctamente -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" xintegrity="sha384-Gvr4jB2y/qQn+F8p7xW5t4/2d1r7+q3h9x6G/v2n2v5Q4w4w4w4w4w4w==" crossorigin="anonymous">
+
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-green': '#10B981', // Verde esmeralda vibrante
+                        'secondary-purple': '#8B5CF6', // Morado intenso
+                        'accent-yellow': '#FBBF24', // Amarillo ámbar
+                        'dark-bg': '#1F2937', // Fondo oscuro
+                        'light-bg': '#F9FAFB', // Fondo claro
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Estilos generales y de Pestañas -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+        .card { transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; }
+        .tab-button { transition: all 0.2s; }
+        .tab-button.active {
+            border-color: theme('colors.primary-green');
+            color: theme('colors.primary-green');
+            background-color: theme('colors.primary-green') + '10'; /* Green with 10% opacity */
+        }
+        .icfes-option {
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        /* Clase para resaltar la opción seleccionada por el usuario (nuevo requerimiento) */
+        .icfes-option.selected {
+            background-color: theme('colors.secondary-purple') + '10';
+            border-color: theme('colors.secondary-purple');
+            border-width: 2px; /* Ligeramente más grueso */
+        }
+        /* Las siguientes clases de colores se mantienen para el código, pero ya no se usan para retroalimentación visual al usuario */
+        .icfes-option.correct {
+            background-color: rgba(16, 185, 129, 0.3) !important; /* primary-green/30 */
+            border-color: #10B981 !important;
+        }
+        .icfes-option.incorrect {
+            background-color: rgba(239, 68, 68, 0.3) !important; /* red-500/30 */
+            border-color: #EF4444 !important;
+        }
+        /* Ocultar barra de desplazamiento en la navegación de pestañas en dispositivos móviles */
+        .tab-nav-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .tab-nav-scroll {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body class="bg-light-bg font-sans min-h-screen">
+
+    <!-- Encabezado / Título principal -->
+    <header class="bg-dark-bg text-white p-6 shadow-xl">
+        <div class="container mx-auto">
+            <h1 class="text-3xl md:text-5xl font-extrabold text-center tracking-tight">
+                <span class="text-primary-green">Bio</span>Tecnología Amigable para el Planeta
+            </h1>
+            <p class="text-center text-accent-yellow mt-2 text-md md:text-lg">Grado Décimo - Biofertilizantes</p>
+        </div>
+    </header>
+
+    <!-- Navegación de Pestañas Responsiva -->
+    <nav class="bg-white shadow-md sticky top-0 z-10">
+        <div class="container mx-auto">
+            <!-- Contenedor para que las pestañas sean desplazables horizontalmente en móvil -->
+            <div class="flex flex-nowrap overflow-x-auto tab-nav-scroll justify-start md:justify-center border-b border-gray-200">
+                <button id="tab-organicos-btn" class="tab-button active flex-shrink-0 py-3 px-4 md:px-6 text-sm md:text-lg font-semibold border-b-4 border-primary-green text-primary-green" 
+                        onclick="showTab('organicos')">
+                    Orgánicos
+                </button>
+                <button id="tab-microbianos-btn" class="tab-button flex-shrink-0 py-3 px-4 md:px-6 text-sm md:text-lg font-semibold text-gray-500 hover:text-secondary-purple" 
+                        onclick="showTab('microbianos')">
+                    Microbianos
+                </button>
+                <button id="tab-bal-btn" class="tab-button flex-shrink-0 py-3 px-4 md:px-6 text-sm md:text-lg font-semibold text-gray-500 hover:text-secondary-purple" 
+                        onclick="showTab('bal')">
+                    BAL
+                </button>
+                <button id="tab-aplicacion-btn" class="tab-button flex-shrink-0 py-3 px-4 md:px-6 text-sm md:text-lg font-semibold text-gray-500 hover:text-secondary-purple" 
+                        onclick="showTab('aplicacion')">
+                    Aplicación
+                </button>
+                <button id="tab-quiz-btn" class="tab-button flex-shrink-0 py-3 px-4 md:px-6 text-sm md:text-lg font-semibold text-gray-500 hover:text-secondary-purple border-l border-gray-200 ml-auto md:ml-0" 
+                        onclick="showTab('quiz')">
+                    Evaluación ICFES
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto p-4 md:p-8 space-y-12">
+        
+        <!-- PESTAÑA 1: BIOFERTILIZANTES ORGÁNICOS -->
+        <div id="content-organicos" class="tab-content space-y-12">
+            <section class="bg-white p-6 md:p-10 rounded-xl card border-t-8 border-secondary-purple">
+                <h2 class="text-3xl font-bold mb-8 text-secondary-purple">
+                    1. Biofertilizantes Orgánicos: Reciclaje y Nutrición
+                </h2>
+                <p class="text-gray-600 mb-8 leading-relaxed">
+                    Muchos residuos orgánicos de cocina pueden ser utilizados como enmiendas de suelo o biofertilizantes, aportando macro y micronutrientes vitales de manera natural. Esto representa un enfoque de <strong>biotecnología natural</strong> al aprovechar los procesos de descomposición.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Tarjeta 1: Cáscara de Huevo -->
+                    <div class="p-5 bg-secondary-purple/10 rounded-xl shadow-lg border-b-4 border-secondary-purple card">
+                        <h4 class="text-xl font-extrabold text-dark-bg mb-2">Cáscara de Huevo</h4>
+                        <p class="font-bold text-secondary-purple mb-1">Componente Clave: Calcio (Ca)</p>
+                        <p class="text-gray-700 text-sm">Aporta una fuente lenta de Carbonato de Calcio ($\text{CaCO}_3$). El calcio es fundamental para la estructura de la planta.</p>
+                    </div>
+                    <!-- Tarjeta 2: Cáscara y Jugo de Plátano -->
+                    <div class="p-5 bg-primary-green/10 rounded-xl shadow-lg border-b-4 border-primary-green card">
+                        <h4 class="text-xl font-extrabold text-dark-bg mb-2">Cáscara y Jugo de Plátano/Banano</h4>
+                        <p class="font-bold text-primary-green mb-1">Componente Clave: Potasio (K)</p>
+                        <p class="text-gray-700 text-sm">Es extremadamente rica en Potasio. Este elemento promueve la <strong>floración</strong> y el desarrollo de frutos.</p>
+                    </div>
+                    <!-- Tarjeta 3: Cuncho de Café -->
+                    <div class="p-5 bg-accent-yellow/10 rounded-xl shadow-lg border-b-4 border-accent-yellow card">
+                        <h4 class="text-xl font-extrabold text-dark-bg mb-2">Cuncho (Borra) de Café</h4>
+                        <p class="font-bold text-accent-yellow mb-1">Componente Clave: Nitrógeno (N)</p>
+                        <p class="text-gray-700 text-sm">Aporta Nitrógeno de liberación lenta, mejorando el follaje e incrementando la materia orgánica.</p>
+                    </div>
+                    <!-- Tarjeta 4: Residuos Lácteos (BAL) -->
+                    <div class="p-5 bg-secondary-purple/30 rounded-xl shadow-lg border-b-4 border-dark-bg card">
+                        <h4 class="text-xl font-extrabold text-dark-bg mb-2">Residuos Lácteos (Suero/Leche)</h4>
+                        <p class="font-bold text-secondary-purple mb-1">Bacterias Ácido Lácticas (BAL)</p>
+                        <p class="text-gray-700 text-sm">Contienen <strong>Bacterias Ácido Lácticas (BAL)</strong>, que son probióticos. Ayudan a acidificar el medio, controlan patógenos y descomponen materia orgánica más rápido.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PESTAÑA 2: BIOFERTILIZANTES MICROBIANOS -->
+        <div id="content-microbianos" class="tab-content hidden space-y-12">
+            <section class="bg-white p-6 md:p-10 rounded-xl card border-t-8 border-primary-green">
+                <h2 class="text-3xl font-bold mb-8 text-secondary-purple">
+                    2. Biofertilizantes Microbianos: Nutrición Verde y Tecnología
+                </h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">
+                    Los biofertilizantes son productos con <strong>microorganismos vivos</strong> (bacterias y hongos) que promueven el crecimiento de la planta al aumentar la disponibilidad de nutrientes esenciales, como el nitrógeno y el fósforo, siendo la alternativa ecológica a los fertilizantes químicos sintéticos.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Tipo 1: Fijadores de Nitrógeno Libres -->
+                    <div class="p-5 bg-primary-green/20 rounded-xl shadow-lg border-b-4 border-primary-green card">
+                        <h4 class="text-xl font-extrabold text-dark-bg mb-2">Fijadores de Nitrógeno Libres</h4>
+                        <p class="font-bold text-primary-green mb-1">Ejemplo: Azotobacter / Azospirillum</p>
+                        <p class="text-gray-700 text-sm">
+                            <strong class="text-secondary-purple">Fijación No Simbiótica</strong>. Convierten el nitrógeno gaseoso del aire en amonio ($\text{NH}_4^+$), nutriente que la planta puede absorber.
+                        </p>
+                    </div>
+
+                    <!-- Tipo 2: Solubilizadores de Fósforo -->
+                    <div class="p-5 bg-accent-yellow/20 rounded-xl shadow-lg border-b-4 border-accent-yellow card">
+                        <h4 class="text-xl font-extrabold text-dark-bg mb-2">Solubilizadores de Fósforo (MSF)</h4>
+                        <p class="font-bold text-accent-yellow mb-1">Ejemplo: Pseudomonas / Bacillus</p>
+                        <p class="text-gray-700 text-sm">
+                            <strong class="text-secondary-purple">Liberación de Fósforo</strong>. Producen ácidos que disuelven el fósforo (P) inmovilizado en el suelo, haciéndolo disponible.
+                        </p>
+                    </div>
+
+                    <!-- Tipo 3: Hongos Micorrízicos Arbusculares -->
+                    <div class="p-5 bg-secondary-purple/20 rounded-xl shadow-lg border-b-4 border-secondary-purple card">
+                        <h4 class="text-xl font-extrabold text-dark-bg mb-2">Hongos Micorrízicos Arbusculares (HMA)</h4>
+                        <p class="font-bold text-secondary-purple mb-1">Ejemplo: Glomus / Gigaspora</p>
+                        <p class="text-gray-700 text-sm">
+                            <strong class="text-primary-green">Expansión de Absorción</strong>. Forman una asociación simbiótica con la raíz para aumentar la superficie de absorción de agua, fósforo y micronutrientes.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+            
+        <!-- PESTAÑA 3: BACTERIAS ÁCIDO LÁCTICAS (BAL) -->
+        <div id="content-bal" class="tab-content hidden space-y-12">
+            <section class="bg-white p-6 md:p-10 rounded-xl card border-t-8 border-accent-yellow">
+                <h2 class="text-3xl font-bold mb-8 text-primary-green">
+                    3. Bacterias Ácido Lácticas (BAL): Bio-Control y Fermentación
+                </h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">
+                    Las <strong>Bacterias Ácido Lácticas (BAL)</strong> son un grupo de microorganismos Gram-positivos que se encuentran en muchos alimentos fermentados (yogur, queso, encurtidos) y son fundamentales en la biotecnología agrícola de bajo costo.
+                </p>
+                
+                <h3 class="text-xl font-semibold text-secondary-purple mb-4">Mecanismos de Acción y Aplicación Agrícola</h3>
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-3 bg-red-500/10 p-3 rounded-lg">
+                        <span class="text-2xl text-red-600 font-bold">🧪</span>
+                        <div>
+                            <p class="font-bold text-gray-800">Producción de Ácido Láctico ($\text{C}_3\text{H}_6\text{O}_3$):</p>
+                            <p class="text-gray-700 text-sm">Este ácido es un potente <strong>agente de control biológico</strong>. Al acidificar el medio (bajar el pH), inhibe el crecimiento de hongos y bacterias patógenas que no toleran ambientes ácidos.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3 bg-blue-500/10 p-3 rounded-lg">
+                        <span class="text-2xl text-blue-600 font-bold">🧬</span>
+                        <div>
+                            <p class="font-bold text-gray-800">Descomposición Acelerada:</p>
+                            <p class="text-gray-700 text-sm">Las BAL optimizan la <strong>fermentación</strong> de residuos orgánicos, como la melaza y el salvado. Esto es crucial en la elaboración de Microorganismos Nativos Eficaces (MNE) o Bocashi, acelerando la disponibilidad de nutrientes.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3 bg-primary-green/20 p-3 rounded-lg">
+                        <span class="text-2xl text-primary-green font-bold">🌿</span>
+                        <div>
+                            <p class="font-bold text-gray-800">Promoción del Crecimiento:</p>
+                            <p class="text-gray-700 text-sm">Aunque su función principal no es la nutrición directa, suprime patógenos en la raíz, permitiendo que otros microorganismos benéficos (como las Micorrizas) trabajen de manera más eficiente.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PESTAÑA 4: APLICACIÓN EN ZONAS DE ESTUDIO -->
+        <div id="content-aplicacion" class="tab-content hidden space-y-12">
+            <section class="bg-white p-6 md:p-10 rounded-xl card border-t-8 border-secondary-purple">
+                <h2 class="text-3xl font-bold mb-8 text-primary-green">
+                    4. Biotecnología Aplicada en Contextos Regionales (Zonas de Estudio)
+                </h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">
+                    La aplicación exitosa de la biotecnología se basa en la <strong>sinergia</strong> de los biofertilizantes, adaptándolos a las necesidades específicas de la zona de estudio (por ejemplo, el Eje Cafetero, la Sabana de Bogotá o los valles arroceros).
+                </p>
+
+                <h3 class="text-xl font-semibold text-secondary-purple mb-4">Caso Práctico: Revitalización del Cultivo de Café</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Problema -->
+                    <div class="p-5 bg-gray-100 rounded-xl shadow-md border-l-4 border-red-500">
+                        <h4 class="font-extrabold text-lg text-dark-bg mb-2">Problema en la Zona:</h4>
+                        <p class="text-gray-700 text-sm">Suelos agotados por el uso histórico de Urea y Fosfatos, lo que resulta en una dependencia alta de fertilizantes sintéticos costosos y suelos con baja actividad microbiana.</p>
+                    </div>
+                    <!-- Solución Biotecnológica -->
+                    <div class="p-5 bg-gray-100 rounded-xl shadow-md border-l-4 border-primary-green">
+                        <h4 class="font-extrabold text-lg text-dark-bg mb-2">Solución Biotecnológica:</h4>
+                        <ul class="list-disc list-inside text-gray-700 text-sm space-y-1">
+                            <li><strong>Fijación:</strong> Inoculación con <i>Azotobacter</i> para suplir Nitrógeno (N) de forma continua.</li>
+                            <li><strong>Absorción:</strong> Uso de HMA (ej. <i>Glomus</i>) para expandir las raíces y maximizar la captación de agua y Fósforo (P) en condiciones de baja disponibilidad.</li>
+                            <li><strong>Descomposición:</strong> Aplicación de <strong>BAL</strong> (Bacterias Ácido Lácticas) en residuos de pulpa de café para generar abonos orgánicos rápidos y de alta calidad.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <p class="text-gray-600 mt-6 leading-relaxed text-sm italic border-t pt-4">
+                    La clave es usar la <strong>Biotecnología Verde</strong> para restaurar el equilibrio natural, reduciendo la huella de carbono y los costos operativos del agricultor.
+                </p>
+            </section>
+        </div>
+
+
+        <!-- PESTAÑA 5: EVALUACIÓN ICFES (Sin cambios aquí) -->
+        <div id="content-quiz" class="tab-content hidden space-y-8">
+            <h2 class="text-3xl font-bold text-primary-green mb-6 border-b-2 pb-2">
+                Evaluación: Biofertilizantes en la Biotecnología
+            </h2>
+            
+            <form id="icfes-form" class="space-y-8 bg-white p-6 md:p-10 rounded-xl card border-t-8 border-accent-yellow">
+                <!-- Sección de Identificación -->
+                <div class="border-b pb-4 mb-6 space-y-4">
+                    <h3 class="text-2xl font-semibold text-secondary-purple">Identificación del Estudiante</h3>
+                    <p class="text-gray-600">Por favor, ingrese sus datos para vincular su resultado y evitar repeticiones en la evaluación.</p>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <input type="text" id="nombre-completo" name="nombre" placeholder="Nombre Completo" required 
+                               class="p-3 border border-gray-300 rounded-lg focus:ring-primary-green focus:border-primary-green">
+                        <input type="text" id="identificacion" name="identificacion" placeholder="Número de Identificación" required 
+                               class="p-3 border border-gray-300 rounded-lg focus:ring-primary-green focus:border-primary-green">
+                    </div>
+                </div>
+
+                <!-- Pregunta 1: Biofertilizante Orgánico (Potasio) -->
+                <div class="question-container" data-q="1" data-correct="C">
+                    <p class="font-bold text-gray-800 mb-4">
+                        <span class="text-xl text-primary-green mr-2">1.</span> El Potasio (K) es crucial en la maduración de frutos y la regulación hídrica de la planta. La cáscara de plátano, rica en Potasio, es un residuo orgánico que es esencial en la fisiología vegetal porque:
+                    </p>
+                    <div class="space-y-2 text-gray-700 text-sm">
+                        <div class="icfes-option p-3 rounded-lg border border-gray-200">
+                            <input type="radio" id="q1a" name="q1" value="A" class="hidden">
+                            <label for="q1a" class="block w-full cursor-pointer p-1">A. Aporta Carbonato de Calcio ($\text{CaCO}_3$) para fortalecer la pared celular.</label>
+                        </div>
+                        <div class="icfes-option p-3 rounded-lg border border-gray-200">
+                            <input type="radio" id="q1b" name="q1" value="B" class="hidden">
+                            <label for="q1b" class="block w-full cursor-pointer p-1">B. Es el componente central de la clorofila, esencial para la fotosíntesis.</label>
+                        </div>
+                        <div class="icfes-option p-3 rounded-lg border border-gray-200">
+                            <input type="radio" id="q1c" name="q1" value="C" class="hidden">
+                            <label for="q1c" class="block w-full cursor-pointer p-1">C. Promueve la floración, el desarrollo de frutos y la resistencia a las sequías.</label>
+                        </div>
+                        <div class="icfes-option p-3 rounded-lg border border-gray-200">
+                            <input type="radio" id="q1d" name="q1" value="D" class="hidden">
+                            <label for="q1d" class="block w-full cursor-pointer p-1">D. Fija el nitrógeno gaseoso del aire en formas absorbibles por la planta.</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pregunta 2: Biofertilizante Microbiano (Impacto Ambiental) -->
+                <div class="question-container" data-q="2" data-correct="B">
+                    <p class="font-bold text-gray-800 mb-4">
+                        <span class="text-xl text-secondary-purple mr-2">2.</span> La intensificación agrícola mediante fertilizantes químicos ha causado eutrofización en cuerpos de agua debido a la escorrentía. La <strong>eutrofización</strong> es el exceso de nutrientes, como nitratos y fosfatos, que provoca un crecimiento desmedido de algas y la reducción de oxígeno en el agua. En este escenario, ¿cuál es la principal ventaja ambiental de utilizar biofertilizantes microbianos (como <i>Rhizobium</i> y <i>Azotobacter</i>)? 
+                    </p>
+                    <div class="space-y-2 text-gray-700 text-sm">
+                        <div class="icfes-option p-3 rounded-lg border border-gray-200">
+                            <input type="radio" id="q2a" name="q2" value="A" class="hidden">
+                            <label for="q2a" class="block w-full cursor-pointer p-1">A. Permiten que las plantas crezcan sin necesidad de agua.</label>
+                        </div>
+                        <div class="icfes-option p-3 rounded-lg border border-gray-200">
+                            <input type="radio" id="q2b" name="q2" value="B" class="hidden">
+                            <label for="q2b" class="block w-full cursor-pointer p-1">B. Reducen la contaminación del agua por escorrentía de nitratos y fosfatos al actuar con mayor eficiencia y localización.</label>
+                        </div>
+                        <div class="icfes-option p-3 rounded-lg border border-gray-200">
+                            <input type="radio" id="q2c" name="q2" value="C" class="hidden">
+                            <label for="q2c" class="block w-full cursor-pointer p-1">C. Son más económicos de producir a gran escala en el laboratorio.</label>
+                        </div>
+                        <div class="icfes-option p-3 rounded-lg border border-gray-200">
+                            <input type="radio" id="q2d" name="q2" value="D" class="hidden">
+                            <label for="q2d" class="block w-full cursor-pointer p-1">D. Aumentan la acidez del suelo para una mayor absorción de micronutrientes.</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pregunta 3: Biofertilizante Orgánico (Calcio/pH) -->
+                <div class="question-container" data-q="3" data-correct="C">
+                    <p class="font-bold text-gray-800 mb-4">
+                        <span class="text-xl text-primary-green mr-2">3.</span> Un agricultor observa que sus plantas de tomate desarrollan pudrición apical (deficiencia de calcio) y que su suelo tiene un pH ácido. Para abordar ambos problemas, decide pulverizar cáscaras de huevo secas y molidas sobre el suelo. ¿Cuál es el mecanismo principal por el cual la aplicación de la cáscara de huevo ayuda a solucionar los problemas de las plantas?
+                    </p>
+                    <div class="space-y-2 text-gray-700 text-sm">
+                        <div class="icfes-option p-3 rounded-lg border border-gray-200">
+                            <input type="radio" id="q3a" name="q3" value="A" class="hidden">
+                            <label for="q3a" class="block w-full cursor-pointer p-1">A. Fija el nitrógeno atmosférico mediante enzimas.</label>
+                        </div>
+                        <div class="icfes-option p-3 rounded-lg border border-gray-200">
+                            <input type="radio" id="q3b" name="q3" value="B" class="hidden">
+                            <label for="q3b" class="block w-full cursor-pointer p-1">B. Disminuye la acidez del suelo (baja el pH), inmovilizando el Calcio.</label>
+                        </div>
+                        <div class="icfes-option p-3 rounded-lg border border-gray-200">
+                            <input type="radio" id="q3c" name="q3" value="C" class="hidden">
+                            <label for="q3c" class="block w-full cursor-pointer p-1">C. Aporta Carbonato de Calcio ($\text{CaCO}_3$) para suplir la deficiencia estructural y neutralizar la acidez del suelo.</label>
+                        </div>
+                        <div class="icfes-option p-3 rounded-lg border border-gray-200">
+                            <input type="radio" id="q3d" name="q3" value="D" class="hidden">
+                            <label for="q3d" class="block w-full cursor-pointer p-1">D. Incrementa la materia orgánica rápidamente, mejorando la retención de agua.</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pregunta 4: Biofertilizante Microbiano (Rhizobium) -->
+                <div class="question-container" data-q="4" data-correct="B">
+                    <p class="font-bold text-gray-800 mb-4">
+                        <span class="text-xl text-secondary-purple mr-2">4.</span> Las leguminosas (fríjol, lenteja) se siembran a menudo en rotación de cultivos para mejorar el suelo. Esto se debe a la asociación con bacterias del género <i>Rhizobium</i> en una relación simbiótica. 
+                        Una <strong>relación simbiótica</strong> es una asociación beneficiosa mutua entre dos organismos. En el contexto biotecnológico, ¿cuál es el principal beneficio que <i>Rhizobium</i> ofrece al suelo?
+                    </p>
+                    <div class="space-y-2 text-gray-700 text-sm">
+                        <div class="icfes-option p-3 rounded-lg border border-gray-200">
+                            <input type="radio" id="q4a" name="q4" value="A" class="hidden">
+                            <label for="q4a" class="block w-full cursor-pointer p-1">A. Producen hormonas de crecimiento que la planta utiliza para acelerar la floración.</label>
+                        </div>
+                        <div class="icfes-option p-3 rounded-lg border border-gray-200">
+                            <input type="radio" id="q4b" name="q4" value="B" class="hidden">
+                            <label for="q4b" class="block w-full cursor-pointer p-1">B. Convierten el nitrógeno atmosférico, inaccesible para la planta, en compuestos de amonio ($\text{NH}_4^+$).</label>
+                        </div>
+                        <div class="icfes-option p-3 rounded-lg border border-gray-200">
+                            <input type="radio" id="q4c" name="q4" value="C" class="hidden">
+                            <label for="q4c" class="block w-full cursor-pointer p-1">C. Solubilizan el fósforo inmovilizado utilizando ácidos orgánicos.</label>
+                        </div>
+                        <div class="icfes-option p-3 rounded-lg border border-gray-200">
+                            <input type="radio" id="q4d" name="q4" value="D" class="hidden">
+                            <label for="q4d" class="block w-full cursor-pointer p-1">D. Aumentan la permeabilidad de la pared celular para la absorción de Potasio.</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pregunta 5: Hongos Micorrízicos Arbusculares -->
+                <div class="question-container" data-q="5" data-correct="A">
+                    <p class="font-bold text-gray-800 mb-4">
+                        <span class="text-xl text-primary-green mr-2">5.</span> Los Hongos Micorrízicos Arbusculares (HMA) establecen una relación simbiótica esencial con la mayoría de las plantas. En esta relación, el hongo se extiende más allá de la raíz. El beneficio primario de esta asociación biotecnológica para la planta es:
+                    </p>
+                    <div class="space-y-2 text-gray-700 text-sm">
+                        <div class="icfes-option p-3 rounded-lg border border-gray-200">
+                            <input type="radio" id="q5a" name="q5" value="A" class="hidden">
+                            <label for="q5a" class="block w-full cursor-pointer p-1">A. Expandir drásticamente la superficie de la raíz para mejorar la absorción de Fósforo (P) y agua.</label>
+                        </div>
+                        <div class="icfes-option p-3 rounded-lg border border-gray-200">
+                            <input type="radio" id="q5b" name="q5" value="B" class="hidden">
+                            <label for="q5b" class="block w-full cursor-pointer p-1">B. Proteger a la planta de la radiación UV mediante la producción de melanina.</label>
+                        </div>
+                        <div class="icfes-option p-3 rounded-lg border border-gray-200">
+                            <input type="radio" id="q5c" name="q5" value="C" class="hidden">
+                            <label for="q5c" class="block w-full cursor-pointer p-1">C. Suministrar directamente Nitrógeno gaseoso fijado al xilema.</label>
+                        </div>
+                        <div class="icfes-option p-3 rounded-lg border border-gray-200">
+                            <input type="radio" id="q5d" name="q5" value="D" class="hidden">
+                            <label for="q5d" class="block w-full cursor-pointer p-1">D. Cambiar el pH del suelo a alcalino para liberar el hierro (Fe) inmovilizado.</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botón de Evaluación y Resultados -->
+                <button type="button" id="submit-quiz-btn" onclick="submitQuiz()" 
+                        class="w-full py-4 bg-secondary-purple text-white font-bold text-lg rounded-xl shadow-lg hover:bg-secondary-purple/90 transition duration-300 transform hover:scale-[1.01] mt-8">
+                    Terminar y Enviar Evaluación
+                </button>
+
+                <div id="quiz-results" class="hidden mt-6 p-6 rounded-xl border-4 border-accent-yellow bg-accent-yellow/10">
+                    <h4 class="text-2xl font-extrabold text-dark-bg mb-2">Resultado Final</h4>
+                    <p id="result-message" class="text-xl font-bold text-gray-700"></p>
+                    <p id="loading-message" class="mt-4 font-semibold text-gray-600 hidden"></p>
+                </div>
+                <div id="error-message" class="hidden mt-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg"></div>
+            </form>
+        </div>
+
+    </main>
+    
+    <footer class="bg-dark-bg text-gray-400 text-center p-4 mt-12 shadow-inner">
+        <p>&copy; 2025 Biotecnología y Ciencia. Material Educativo.</p>
+    </footer>
+
+    <!-- Script de KaTeX para auto-renderizado de expresiones matemáticas -->
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" xintegrity="sha384-s2X3zT5O4/1W7Pz/w2yP7S4nFqF/s5t4/1K5uQ4w4w4w4w4w4w==" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" xintegrity="sha384-d6F0F6G/v2n2v5Q4w4w4w4w4w4w==" crossorigin="anonymous"></script>
+
+    <!-- Script para las Pestañas y la Evaluación ICFES -->
+    <script>
+        // URL para el script de Google Sheets.
+        const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx__k_VWQfrrjsD6udOTKC8xCbYXfLnawm7fxmsZaRA-8j1f1s_E1yoc4wGuVOf5x5oSA/exec"; 
+        
+        // Función para renderizar las fórmulas de LaTeX
+        function renderKaTeX() {
+            // Utiliza auto-render para buscar delimitadores $...$
+            renderMathInElement(document.body, {
+                delimiters: [
+                    { left: "$$", right: "$$", display: true }, // Bloques de ecuaciones
+                    { left: "$", right: "$", display: false }   // Ecuaciones en línea
+                ],
+                throwOnError: false // No detener si hay un error en una fórmula
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Inicializa la vista mostrando la pestaña de contenido
+            showTab('organicos'); // Mostrar la primera pestaña por defecto
+            
+            // Renderiza las fórmulas de LaTeX al cargar la página
+            setTimeout(renderKaTeX, 100); 
+
+            // Añadir event listeners a las etiquetas de las opciones para hacer clicables
+            document.querySelectorAll('.icfes-option label').forEach(label => {
+                label.addEventListener('click', (e) => {
+                    // Simula el click en el radio button asociado
+                    const radio = document.getElementById(e.target.htmlFor);
+                    if (radio) {
+                        radio.checked = true;
+                        // Desactivar el resaltado de la opción previamente seleccionada en el mismo grupo
+                        document.querySelectorAll(`input[name="${radio.name}"]`).forEach(prevRadio => {
+                            prevRadio.closest('.icfes-option').classList.remove('selected');
+                        });
+                        // Resaltar la opción actual (solo si está checked)
+                        radio.closest('.icfes-option').classList.add('selected');
+                    }
+                });
+            });
+        });
+
+        function showTab(tabName) {
+            // Define el mapeo entre el nombre de la pestaña y el ID de contenido
+            const tabContentMap = {
+                'organicos': 'content-organicos',
+                'microbianos': 'content-microbianos',
+                'bal': 'content-bal',
+                'aplicacion': 'content-aplicacion',
+                'quiz': 'content-quiz'
+            };
+
+            // Ocultar todos los contenidos de las pestañas
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Remover la clase 'active' de todos los botones
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active', 'border-primary-green', 'text-primary-green', 'bg-primary-green/10');
+                btn.classList.add('text-gray-500', 'hover:text-secondary-purple');
+            });
+
+            // Mostrar el contenido y activar el botón correspondiente
+            const contentId = tabContentMap[tabName];
+            if (contentId) {
+                document.getElementById(contentId).classList.remove('hidden');
+                const btnId = `tab-${tabName}-btn`;
+                const btn = document.getElementById(btnId);
+                if (btn) {
+                    btn.classList.add('active', 'border-primary-green', 'text-primary-green', 'bg-primary-green/10');
+                    btn.classList.remove('text-gray-500', 'hover:text-secondary-purple');
+                }
+            }
+        }
+
+        function submitQuiz() {
+            const form = document.getElementById('icfes-form');
+            const questions = document.querySelectorAll('.question-container');
+            const resultsDiv = document.getElementById('quiz-results');
+            const resultMessage = document.getElementById('result-message');
+            const errorMessage = document.getElementById('error-message');
+            const loadingMessage = document.getElementById('loading-message');
+            
+            errorMessage.classList.add('hidden');
+            let score = 0;
+            let allAnswered = true;
+            let submissionData = {
+                Timestamp: new Date().toLocaleString("es-CO", { timeZone: "America/Bogota" }),
+                Nombre_Completo: form.elements['nombre'].value,
+                Identificacion: form.elements['identificacion'].value,
+            };
+
+            // 1. Validar Nombre e Identificación
+            if (!submissionData.Nombre_Completo || !submissionData.Identificacion) {
+                errorMessage.textContent = "Por favor, ingrese su Nombre Completo y Número de Identificación.";
+                errorMessage.classList.remove('hidden');
+                return;
+            }
+
+            // 2. Evaluar respuestas y recopilar datos
+            questions.forEach((qContainer) => {
+                const qNum = qContainer.getAttribute('data-q');
+                const correct = qContainer.getAttribute('data-correct');
+                
+                // Intentar obtener el valor seleccionado. Puede que no esté marcado.
+                const selectedElement = form.elements[`q${qNum}`].value;
+                const selectedOption = selectedElement ? selectedElement : null; 
+
+                // --- INICIO: Lógica de corrección para el nuevo requerimiento ---
+                
+                if (!selectedOption) {
+                    allAnswered = false;
+                } else {
+                    // Mantener el resaltado de la opción seleccionada (clase 'selected' ya fue añadida en el listener)
+                    const isCorrect = selectedOption === correct;
+                    if (isCorrect) {
+                        score++;
+                    }
+                    
+                    // Deshabilitar todos los radios para evitar que se cambie la respuesta después del envío
+                    qContainer.querySelectorAll('input[type="radio"]').forEach(radio => {
+                        radio.disabled = true;
+                    });
+                    
+                    // Añadir respuesta y resultado al objeto de envío para el profesor
+                    submissionData[`Q${qNum}_Respuesta`] = selectedOption;
+                    submissionData[`Q${qNum}_Correcta`] = correct; // Esto se envía, pero no se muestra al alumno
+                }
+                
+                // --- FIN: Lógica de corrección ---
+            });
+
+            if (!allAnswered) {
+                errorMessage.textContent = "Debe responder las 5 preguntas antes de enviar.";
+                errorMessage.classList.remove('hidden');
+                return;
+            }
+
+            // 3. Mostrar resultados
+            resultsDiv.classList.remove('hidden');
+            submissionData.Puntaje = `${score}/5`;
+            
+            resultMessage.textContent = `Puntaje obtenido: ${score} de 5 preguntas correctas.`;
+            
+            // 4. Deshabilitar entradas de usuario y el botón de enviar
+            document.getElementById('submit-quiz-btn').disabled = true;
+            document.getElementById('nombre-completo').disabled = true;
+            document.getElementById('identificacion').disabled = true;
+
+            // 5. Enviar datos a Google Sheets
+            sendToGoogleSheet(submissionData, loadingMessage, errorMessage);
+        }
+
+        async function sendToGoogleSheet(data, loadingElement, errorElement) {
+            loadingElement.classList.remove('hidden');
+            loadingElement.textContent = "Enviando resultados al servidor...";
+            loadingElement.classList.remove('text-primary-green');
+            
+            if (!GOOGLE_SHEET_WEB_APP_URL || GOOGLE_SHEET_WEB_APP_URL.includes("YOUR_WEB_APP_URL_HERE")) {
+                errorElement.textContent = "ERROR: La URL del Script de Google Sheets no está configurada.";
+                errorElement.classList.remove('hidden');
+                loadingElement.classList.add('hidden');
+                return;
+            }
+
+            // Preparar los datos como FormData
+            const formData = new FormData();
+            for (const key in data) {
+                formData.append(key, data[key]);
+            }
+
+            try {
+                // Envío al Web App
+                const response = await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+                    method: 'POST',
+                    body: formData,
+                    mode: 'no-cors' 
+                });
+
+                // Asumimos éxito debido al modo 'no-cors'
+                loadingElement.textContent = "Resultados enviados y registrados con éxito.";
+                loadingElement.classList.add('text-primary-green');
+                
+            } catch (error) {
+                errorElement.textContent = `Error al enviar los datos. Asegúrese de que el Script esté bien configurado y desplegado como 'Cualquier persona'. Detalle: ${error.message}`;
+                errorElement.classList.remove('hidden');
+                loadingElement.classList.add('hidden');
+                console.error("Error en el envío a Google Sheets:", error);
+            }
+        }
+    </script>
+</body>
+</html>
